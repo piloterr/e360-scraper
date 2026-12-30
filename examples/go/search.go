@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://e360.yale.edu")
+	params.Set("query", "coral")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/e360/search?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Yale Environment 360 Scraper API by Piloterr – scrape Yale Environment 360 data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=e360-scraper"><img src="images/banner.png" alt="Yale Environment 360 Scraper API by Piloterr – scrape Yale Environment 360 data as JSON" width="100%"></a>
 </p>
 
 # Yale Environment 360 Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=e360-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Yale Environment 360 Scraper API** lets you extract public data from Yale Environment 360 as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Yale Environment 360 Article API** — Read one Yale Environment 360 story: headline, byline, timestamps, and paragraphs.
-- **Yale Environment 360 Search API** — List Yale Environment 360 stories from the front page or a keyword.
+- **Yale Environment 360 Article API** — Read one Yale Environment 360 story from its URL: headline, standfirst when given, main picture and body paragraphs, ready to store or analyse.
+- **Yale Environment 360 Search API** — Search Yale Environment 360 by keyword, or list its home page: story titles, links and pictures when shown, to follow environment and climate coverage.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Yale Environment 360 Article API](#yale-environment-360-article-api) | `/v2/e360/article` | 100 | Read one Yale Environment 360 story |
-| [Yale Environment 360 Search API](#yale-environment-360-search-api) | `/v2/e360/search` | 100 | List Yale Environment 360 stories from the front page or a keyword. |
+| [Yale Environment 360 Article API](#yale-environment-360-article-api) | `/v2/e360/article` | 100 | Read one Yale Environment 360 story from its URL |
+| [Yale Environment 360 Search API](#yale-environment-360-search-api) | `/v2/e360/search` | 100 | Search Yale Environment 360 by keyword, or list its home page |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=e360-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Yale Environment 360 Article API
 
-Read one Yale Environment 360 story: headline, byline, timestamps, and paragraphs.
+Read one Yale Environment 360 story from its URL: headline, standfirst when given, main picture and body paragraphs, ready to store or analyse.
 
 `GET | POST https://api.piloterr.com/v2/e360/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Yale Environment 360 story: headline, byline, timestamps, and paragraph
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Yale Environment 360 article URL. |
+| `query` | string | ✅ | Full URL of a story on e360.yale.edu. |
 
 ### Python example
 
@@ -125,8 +125,8 @@ Example response from the API reference, abridged — real values depend on the 
   "title": "Power Shift: State Election Wins Open Path for Climate Progress",
   "image_url": "https://yale-threesixty.transforms.svdcdn.com/production/GA-Gov-Win_Getty-HEADER.jpg?w=1200&q=60&auto=format&fit=max&dm=1794485015&s=2335…",
   "paragraphs": [
-    "Keisha Lance Bottoms, governor-elect of Georgia, celebrating her victory in Atlanta on election night. Paras Griffin / Getty Images",
-    "In the U.S. midterm elections, Democrats won control of governorships and state legislatures across the country. At a time of public outc…"
+    "By Michael Gerrard • November 12, 2026",
+    "After their sweeping victories in the midterm elections, Democrats will control both houses of Congress, meaning they will be able to sha…"
   ],
   "description": "In the U.S. midterm elections, Democrats won control of governorships and state legislatures across the country. At a time of public outc…"
 }
@@ -136,15 +136,15 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
+| `url` | string | URL that was read. |
+| `title` | string | Headline of the story. |
+| `image_url` | string | URL of the main picture. |
+| `paragraphs` | string[] | Body of the story, one string per paragraph. |
+| `description` | string | Standfirst of the story, when the page gives one. |
 
 ## Yale Environment 360 Search API
 
-List Yale Environment 360 stories from the front page or a keyword.
+Search Yale Environment 360 by keyword, or list its home page: story titles, links and pictures when shown, to follow environment and climate coverage.
 
 `GET | POST https://api.piloterr.com/v2/e360/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -152,8 +152,8 @@ List Yale Environment 360 stories from the front page or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a Yale Environment 360 URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Keyword, a Yale Environment 360 URL, or empty for the home page. |
+| `page` | number | — | Page number, starting at 1 (default). A keyword search has a single page; a listed page is cut into groups of 20. |
 
 ### Python example
 
@@ -166,7 +166,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/e360/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://e360.yale.edu",
+        "query": "coral",
     },
     timeout=120,
 )
@@ -183,7 +183,6 @@ type YaleEnvironment360Search = {
   results?: {
     url?: string;
     title?: string;
-    image_url?: string;
   }[];
   pagination?: {
     next?: unknown;
@@ -195,7 +194,7 @@ type YaleEnvironment360Search = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://e360.yale.edu",
+  "query": "coral",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/e360/search?${params}`, {
@@ -216,7 +215,7 @@ POST https://api.piloterr.com/v2/e360/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://e360.yale.edu"}
+{"query": "coral"}
 ```
 </details>
 
@@ -229,16 +228,19 @@ Example response from the API reference, abridged — real values depend on the 
   "results": [
     {
       "url": "https://e360.yale.edu/features/2026-midterm-elections-states-environment",
-      "title": "Power Shift: State Election Wins Open Path for Climate Progress",
-      "image_url": "https://yale-threesixty.transforms.svdcdn.com/production/GA-Gov-Win_Getty-HEADER.jpg?w=1200&q=60&auto=format&fit=max&dm=1794485015&s=2335…"
+      "title": "Power Shift: State Election Wins Open Path for Climate Progress"
+    },
+    {
+      "url": "https://e360.yale.edu/features/2026-film-contest-first-place-philippines-chocolates",
+      "title": "E360 FILM CONTEST WINNER"
     }
   ],
   "pagination": {
     "next": null,
     "page": 1,
-    "per_page": 16,
+    "per_page": 15,
     "total_pages": 1,
-    "total_results": 16
+    "total_results": 15
   }
 }
 ```
@@ -247,11 +249,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Stories: title, url and, when the card has a picture, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (results in this response), total_results and total_pages (null for a keyword search) and next (null here). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -285,7 +286,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Yale Environment 360 plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Yale Environment 360 plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=e360-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -301,11 +302,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/e360/article` **100**, `/v2/e360/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/e360/article` **100**, `/v2/e360/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=e360-scraper) for plans.
 
 ### What data does the Yale Environment 360 API return?
 
-Each endpoint returns structured JSON: **Yale Environment 360 Article** — `url`, `title`, `image_url`, `paragraphs`, `description`; **Yale Environment 360 Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
+Each endpoint returns structured JSON: **Yale Environment 360 Article** — `url`, `title`, `image_url`, `paragraphs`, `description`; **Yale Environment 360 Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
 
 ### How do I paginate Yale Environment 360 results?
 
@@ -344,20 +345,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=e360-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=e360-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=e360-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=e360-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Yale Environment 360 is a trademark of its respective owner. This repository is not affiliated with or endorsed by Yale Environment 360. Examples are released under the MIT license.</sub>

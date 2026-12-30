@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/e360/search")
-uri.query = URI.encode_www_form('query' => 'https://e360.yale.edu')
+uri.query = URI.encode_www_form('query' => 'coral')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")
